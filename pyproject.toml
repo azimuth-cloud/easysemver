@@ -1,8 +1,43 @@
-[build-system]
-requires = ["setuptools>=42", "wheel", "setuptools_scm[toml]>=3.4"]
-build-backend = "setuptools.build_meta"
+[project]
+name = "easysemver"
+dynamic = ["version"]
+description = "Simple semver utilities for Python."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Matt Pryor", email = "matt@stackhpc.com" },
+]
+requires-python = ">=3.10"
+dependencies = []
 
-[tool.setuptools_scm]
+[project.urls]
+Homepage = "https://github.com/azimuth-cloud/easysemver"
+
+[dependency-groups]
+dev = [
+    "codespell",
+    "coverage>=7",
+    "mypy",
+    "pytest>=8.3.5,<9",
+    "ruff>=0.15.22,<0.16",
+    "tox>=4",
+    "tox-uv>=1.25",
+]
+
+[build-system]
+requires = [
+    "hatchling",
+    "hatch-vcs"
+]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/uv.lock",
+]
 
 [tool.ruff]
 line-length = 88
@@ -34,9 +69,6 @@ select = [
     # pep8 naming
     "N",
 ]
-ignore = [
-    "UP038", # deprecated
-]
 
 [tool.mypy]
 follow_imports = "silent"
@@ -47,3 +79,6 @@ check_untyped_defs = true
 [tool.ruff.lint.mccabe]
 # Flag errors (`C901`) whenever the complexity level exceeds 5.
 max-complexity = 14
+
+[tool.codespell]
+skip = "cover,dist,uv.lock"
