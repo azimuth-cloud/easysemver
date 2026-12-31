@@ -11,3 +11,4 @@ cover/
 .tox
 .stestr
 .venv
+dist
